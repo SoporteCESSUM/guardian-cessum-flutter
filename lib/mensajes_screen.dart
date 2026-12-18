@@ -80,9 +80,12 @@ class _MensajesScreenState extends State<MensajesScreen> {
   List<Map<String, dynamic>> get _visibles {
     final q = _n(_filtro);
     if (q.isEmpty) return _hilos;
+    // Filtrar solo los hilos autorizados, sin exigir una frase literal.
+    final palabras = q.split(RegExp(r'[^a-z0-9]+')).where((p) => p.isNotEmpty).toList();
+    if (palabras.isEmpty) return [];
     return _hilos.where((h) {
       final heno = _n('${h['conNombre']} ${h['materia']} ${h['grupo']}');
-      return heno.contains(q);
+      return palabras.every((p) => heno.contains(p));
     }).toList();
   }
 
